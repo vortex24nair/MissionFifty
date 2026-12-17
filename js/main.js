@@ -3,7 +3,7 @@ import * as charts from "./charts.js";
 import { SC_EXTRA, SC_WIN, SC_LABEL, TECH_LABEL, TECH_RGB } from "./data.js";
 
 // ===== Settings: edit these two lines =====
-const CONTACT_EMAIL = "you@example.com";        // your email address
+const CONTACT_EMAIL = "ishan24nair@gmail.com";        // your email address
 const FORMSPREE_ENDPOINT = "";                   // optional, e.g. "https://formspree.io/f/abcdwxyz"
 // ==========================================
 
