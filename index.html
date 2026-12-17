@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlchemAir · design notebook</title>
+<meta name="description" content="AlchemAir design notebook: a solar-powered membrane and vapour-compressor atmospheric water harvester, sketched, sized with an exergy model and mapped worldwide.">
+<link rel="preload" href="vendor/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/kalam-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/book.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C12 10 7 15 7 20a9 9 0 0018 0c0-5-5-10-9-17z' fill='%232f8f9d' stroke='%233b3a36' stroke-width='1.5'/%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="crumple" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap id="crumple-disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<nav class="tabs" id="tabs" aria-label="Notebook sections"></nav>
+
+<main class="book" id="book">
+
+<!-- 0 COVER -->
+<section class="page cover" data-tab="Cover">
+  <div class="sheet"><div class="content">
+    <div>
+      <p class="hand muted" style="font-size:1.5rem;margin:0">design notebook · vol. 1</p>
+      <h1>AlchemAir</h1>
+      <p class="tag">50 litres of clean water a day,<br>pulled out of the air with sunlight.</p>
+      <p>A solar-powered harvester that separates water vapour from air with a hollow-fibre membrane, then condenses it with a <b>vapour compressor</b> instead of heat. These pages sketch the idea, size it with my exergy model, and map where it works.</p>
+      <div class="row" style="margin-top:14px">
+        <button class="pill on" data-goto="3">open the module sketch →</button>
+        <button class="pill" data-goto="5">see the globes →</button>
+      </div>
+      <p class="scrawl" style="margin-top:26px">Ishan Nair · Thiel Fellowship application</p>
+    </div>
+    <div style="position:relative">
+      <img src="assets/cover-module.png" alt="Pencil sketch of the AlchemAir unit: solar panels, membrane rack, compressor and finned condenser" width="1600" height="890">
+      <p class="arrow-note" style="position:absolute;left:52%;bottom:-6%;transform:rotate(-4deg)">↑ 8 membrane cartridges</p>
+      <p class="arrow-note" style="position:absolute;right:4%;top:2%;transform:rotate(3deg)">finned condenser ↓</p><p class="arrow-note" style="position:absolute;left:6%;top:-4%;transform:rotate(-3deg)">5 m² of panels ↓</p>
+    </div>
+    <div class="stain"></div>
+  </div></div>
+</section>
+
+<!-- 1 PROBLEM -->
+<section class="page" data-tab="Problem">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Fresh water is running out, unevenly</h2>
+    <div class="grid3" style="margin:22px 0 26px">
+      <div class="note"><div class="stat-num" data-count="4.0" data-suffix="B">0</div>people live with severe water scarcity at least one month a year<p class="small muted" style="margin:6px 0 0">Mekonnen &amp; Hoekstra, Sci. Adv. 2016</p></div>
+      <div class="note blue r"><div class="stat-num" data-count="2.1" data-suffix="B">0</div>people still lack safely managed drinking water, about 1 in 4<p class="small muted" style="margin:6px 0 0">WHO/UNICEF JMP 2025</p></div>
+      <div class="note pink"><div class="stat-num" data-count="0.5" data-suffix="B">0</div>people face severe water scarcity all year round<p class="small muted" style="margin:6px 0 0">Mekonnen &amp; Hoekstra, Sci. Adv. 2016</p></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>We're draining aquifers faster than they refill</h3>
+        <p>Groundwater supplies about half the water used for drinking and irrigation. Across 1,693 monitored aquifers, levels fall fastest in dry, farmed regions: the places that most need new water. Pump too much and the damage is permanent: sinking ground, salty water, dry wells.</p>
+        <p class="small muted">Jasechko et al., Nature 625 (2024)</p>
+      </div>
+      <div class="charts"><svg id="ch-aquifer" viewBox="0 0 520 220" role="img" aria-label="Share of monitored aquifers: 36% falling more than 0.1 m a year, 30% accelerating, 12% falling more than 0.5 m a year"></svg></div>
+    </div>
+    <div class="note green" style="margin-top:22px;max-width:760px">
+      <span class="stat-num" style="font-size:2.6rem;color:var(--red)">50 L</span>
+      <b class="hand" style="font-size:1.4rem"> why 50 litres?</b> The UN puts the basic-needs minimum at 50–100 L per person per day: drinking, cooking, washing, sanitation. Every number in this notebook is sized for that floor: <b>50 L/day for one person</b>.
+    </div>
+  </div></div>
+</section>
+
+<!-- 2 IDEA -->
+<section class="page" data-tab="The idea">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Move water vapour with work, not heat</h2>
+    <p style="max-width:820px">Desiccant harvesters soak water up, then <i>boil it back out</i>: every kilogram costs at least its latent heat. Here, humid air runs through hair-thin hollow fibres; a vacuum on the outside pulls only the vapour through the walls; a compressor lifts that vapour just enough to condense against outside air.</p>
+    <div class="charts"><svg id="ch-process" viewBox="0 0 1100 330" role="img" aria-label="Process sketch: humid air through hollow fibres, vacuum side vapour to the compressor, finned condenser, pump, tank"></svg></div>
+    <div class="grid2" style="margin-top:8px;align-items:center">
+      <div class="charts"><svg id="ch-energy" viewBox="0 0 520 250" role="img" aria-label="Energy to recover 1 kg of water at 25 C: latent heat 2,442 kJ; ideal compression 3:1, 151 kJ; 2:1, 95 kJ"></svg></div>
+      <div class="note blue r">
+        <b class="hand" style="font-size:1.5rem">the whole bet, in one line</b><br>
+        A vapour compressor pays only for the pressure lift, not the phase change. Claridge et al. found the ideal membrane process needs &lt; 5% of the energy of an ideal desiccant process.
+        <p class="small muted" style="margin:6px 0 0">textbook values at 25 °C; Claridge et al., Int. J. Refrig. 101 (2019)</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3 MODULE -->
+<section class="page" data-tab="The module">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">The unit, sized by my model</h2>
+    <div class="design-pick" role="group" aria-label="Design climate"><span class="hand" style="font-size:1.3rem">designed for:</span></div>
+    <div class="viewer-wrap">
+      <ol class="parts" id="parts" aria-label="Components"></ol>
+      <div class="viewer" id="module-viewer">
+        <p class="vhint" id="m-hint">drag to turn · scroll to zoom · click a part</p>
+        <div class="row" style="position:absolute;left:12px;bottom:10px;z-index:4">
+          <button class="pill" id="m-explode" aria-pressed="false">explode</button>
+          <button class="pill" id="m-flow" aria-pressed="true">flow</button>
+          <button class="pill" id="m-labels" aria-pressed="false">labels</button>
+          <button class="pill" id="m-rotate" aria-pressed="false">spin</button>
+          <button class="pill" id="m-reset">reset</button>
+        </div>
+        <aside class="note infocard" id="m-info" hidden aria-live="polite"></aside>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 4 CLIMATES -->
+<section class="page" data-tab="Climates">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Same yield, seven climates</h2>
+    <p style="max-width:860px">Each column is my optimiser's best design for 50 L/day at that climate's annual mean (Riyadh and Phoenix are hot, dry design points I added). Total = compressor + membrane-air fan + condenser fan. Dew = a cooling-coil harvester; × means it cannot run (the coil would frost).</p>
+    <div class="charts"><svg id="ch-cities" viewBox="0 0 1100 360" role="img" aria-label="Specific energy per climate for least work, membrane harvester and dew harvester"></svg></div>
+    <div class="grid2" style="margin-top:8px">
+      <div class="charts"><svg id="ch-pv" viewBox="0 0 540 270" role="img" aria-label="Daily energy and solar area needed per climate"></svg></div>
+      <div class="note">
+        <b class="hand" style="font-size:1.5rem">what the model says</b>
+        <ul id="city-notes" style="margin:6px 0 0;padding-left:18px"></ul>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5 GLOBE: extra power -->
+<section class="page" data-tab="Globe: power">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Where the sun alone is enough</h2>
+    <p style="max-width:900px;margin-bottom:4px">Extra power still needed for 50 L/day after a <b>5 m²</b> solar array (battery carries night loads). Blue = the sun covers everything. Click anywhere on land for that spot's numbers.</p>
+    <div class="globe-ctrl" id="ga-ctrl" role="group" aria-label="Scenario"></div>
+    <div class="globe-wrap">
+      <div class="viewer" id="globe-a"><p class="vhint">drag to spin · click a region</p></div>
+      <div class="specs" id="ga-specs"><div class="note blue">Click a country on the globe to see its numbers.</div></div>
+    </div>
+    <div class="legend" id="ga-legend"></div>
+  </div></div>
+</section>
+
+<!-- 6 GLOBE: best option -->
+<section class="page" data-tab="Globe: best">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Which option needs the least extra power?</h2>
+    <p style="max-width:900px;margin-bottom:4px">Every land cell compares my membrane harvester (CCLAWH), a dew harvester, a solar-thermal desiccant harvester and seawater desalination piped inland (energy for salinity, distance and lift). Pink marks where even an ideal harvester with no solar would beat desalination.</p>
+    <div class="globe-ctrl" id="gb-ctrl" role="group" aria-label="Scenario"></div>
+    <div class="globe-wrap">
+      <div class="viewer" id="globe-b"><p class="vhint">drag to spin · click a region</p></div>
+      <div class="specs" id="gb-specs"><div class="note">Click a country on the globe to see its numbers.</div></div>
+    </div>
+    <div class="legend" id="gb-legend"></div>
+  </div></div>
+</section>
+
+<!-- 7 ROADMAP -->
+<section class="page" data-tab="Roadmap">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Two years, built from first principles</h2>
+    <div class="charts"><svg id="ch-road" viewBox="0 0 1100 90" aria-hidden="true"></svg></div>
+    <div class="timeline">
+      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 0–6</b><h3>Bench rig</h3>One membrane cartridge and a vapour compressor on a controlled humidity loop. Measure flux and compressor work against the model.</div>
+      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 6–12</b><h3>Solar prototype</h3>Panels, compressor and condenser in one frame; check the model's energy per litre in real weather.</div>
+      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 12–18</b><h3>Field pilot</h3>Units at an inland, water-stressed site, logged through every season, the worst month included.</div>
+      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 18–24</b><h3>First customers</h3>Manufacturing partner, cost-down of the compressor and cartridges, first paid deployments.</div>
+    </div>
+    <p class="scrawl" style="margin-top:26px;max-width:820px">Biggest open problem: no one sells a cheap water-vapour compressor at this size yet. Whoever builds it owns the category.</p>
+  </div></div>
+</section>
+
+<!-- 8 CONTACT -->
+<section class="page" data-tab="Contact">
+  <div class="sheet"><div class="content">
+    <div class="grid2">
+      <div>
+        <h2 class="ul">Let's talk water</h2>
+        <p>Investors, research partners, pilot sites, or anyone who wants water where pipes don't reach: leave a note.</p>
+        <p class="scrawl">Ishan Nair<br><a id="email-link" href="#">you@example.com</a></p>
+      </div>
+      <form class="letter" id="contact-form" novalidate>
+        <label for="f-name">your name</label><input id="f-name" name="name" autocomplete="name" required>
+        <label for="f-email">email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
+        <label for="f-role">you are</label>
+        <select id="f-role" name="role"><option>an investor</option><option>a research partner</option><option>a pilot site / NGO</option><option>press</option><option>something else</option></select>
+        <label for="f-msg">message</label><textarea id="f-msg" name="message" rows="5" required></textarea>
+        <button class="send" type="submit">send it ✉</button>
+        <p class="form-msg" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9 NOTES -->
+<section class="page" data-tab="Sources">
+  <div class="sheet"><div class="content">
+    <h2 class="ul">Notes &amp; sources</h2>
+    <div class="grid2">
+      <div>
+        <h3>How these numbers were made</h3>
+        <p><b>The unit</b> is sized by my CCLAWH exergy model (<code>cclawh_model.py</code>): perfectly selective Bui et al. (2022) hollow-fibre membrane, L/D = 2, packing 0.8, 8 parallel cartridges, single-stage compressor (η = 0.7), finned air-cooled condenser capped at 2 m² face, 2 K approach. Differential evolution picks recovery and cartridge diameter for each climate.</p>
+        <p><b>The globes</b> come from <code>world_map.py</code>: WorldClim 2.1 monthly climate, an hourly temperature cycle, the model's (T, RH) energy table at 50 L/day, 5 m² PV with a 90% battery for night loads, and NOAA WOA23 salinity for desalination. The 0.5° values shown here were read back from the published map figures, so treat them as ±2% of each map's colour scale.</p>
+        <p class="small muted">Desiccant is a literature envelope (0.12–0.75 L/kWh), not a mechanistic model. Every result is a model output, not a measurement, until the bench rig is built.</p>
+      </div>
+      <ol class="refs">
+        <li>Mekonnen &amp; Hoekstra, Four billion people facing severe water scarcity, Sci. Adv. 2 (2016).</li>
+        <li>WHO/UNICEF JMP, Progress on household drinking water 2000–2024 (2025).</li>
+        <li>Jasechko et al., Rapid groundwater decline…, Nature 625 (2024).</li>
+        <li>Claridge et al., The ideal Claridge-Culp-Liu dehumidification process, Int. J. Refrig. 101 (2019).</li>
+        <li>Bui et al., hollow-fibre PVA/LiCl membrane module, Applied Energy 306 (2022) 118161.</li>
+        <li>Oh et al., dual-module humidity pump, Applied Thermal Engineering 261 (2025).</li>
+        <li>Fick &amp; Hijmans, WorldClim 2 (2017); NOAA World Ocean Atlas 2023.</li>
+        <li>Elimelech &amp; Phillip, The future of seawater desalination, Science 333 (2011).</li>
+        <li>Desiccant AWH yields: review at pmc.ncbi.nlm.nih.gov/articles/PMC8567397; Wang et al. (2017).</li>
+        <li>UN General Assembly Res. 64/292; Howard &amp; Bartram, WHO (2003).</li>
+      </ol>
+    </div>
+    <p class="small muted" style="margin-top:20px">© <span id="year"></span> AlchemAir · a concept notebook. Fonts: Caveat &amp; Kalam (OFL). Map data © WorldClim, NOAA; borders Natural Earth.</p>
+  </div></div>
+</section>
+
+</main>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script src="vendor/rough.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
