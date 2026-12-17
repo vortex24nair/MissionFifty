@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AlchemAir · design notebook</title>
-<meta name="description" content="AlchemAir design notebook: a solar-powered membrane and vapour-compressor atmospheric water harvester, sketched, sized with an exergy model and mapped worldwide.">
+<title>Mission Fifty · AlchemAir</title>
+<meta name="description" content="Mission Fifty, the first mission of AlchemAir: a solar-powered membrane and vapour-compressor atmospheric water harvester, sketched, sized with an exergy model and mapped worldwide.">
 <link rel="preload" href="vendor/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="vendor/fonts/kalam-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/book.css">
@@ -27,22 +27,19 @@
 <section class="page cover" data-tab="Cover">
   <div class="sheet"><div class="content">
     <div>
-      <p class="hand muted" style="font-size:1.5rem;margin:0">design notebook · vol. 1</p>
-      <h1>AlchemAir</h1>
+      <p class="hand muted" style="font-size:1.5rem;margin:0">AlchemAir · mission no. 1</p>
+      <h1>Mission Fifty</h1>
       <p class="tag">50 litres of clean water a day,<br>pulled out of the air with sunlight.</p>
-      <p>A solar-powered harvester that separates water vapour from air with a hollow-fibre membrane, then condenses it with a <b>vapour compressor</b> instead of heat. These pages sketch the idea, size it with my exergy model, and map where it works.</p>
+      <p>Mission Fifty is AlchemAir's first mission: a solar-powered harvester that separates water vapour from air with a hollow-fibre membrane, then condenses it with a <b>vapour compressor</b> instead of heat. These pages sketch the idea, size prototype 1 with my exergy model, and map where it works.</p>
       <div class="row" style="margin-top:14px">
-        <button class="pill on" data-goto="3">open the module sketch →</button>
+        <button class="pill on" data-goto="3">open prototype 1 →</button>
         <button class="pill" data-goto="5">see the globes →</button>
       </div>
-      <p class="scrawl" style="margin-top:26px">Ishan Nair · Thiel Fellowship application</p>
+      <p class="scrawl" style="margin-top:26px">Ishan Nair · founder, AlchemAir</p>
     </div>
-    <div style="position:relative">
-      <img src="assets/cover-module.png" alt="Pencil sketch of the AlchemAir unit: solar panels, membrane rack, compressor and finned condenser" width="1600" height="890">
-      <p class="arrow-note" style="position:absolute;left:52%;bottom:-6%;transform:rotate(-4deg)">↑ 8 membrane cartridges</p>
-      <p class="arrow-note" style="position:absolute;right:4%;top:2%;transform:rotate(3deg)">finned condenser ↓</p><p class="arrow-note" style="position:absolute;left:6%;top:-4%;transform:rotate(-3deg)">5 m² of panels ↓</p>
+    <div class="cover-art" id="cover-art">
+      <img src="assets/cover-module.png" alt="Pencil sketch of the Mission Fifty unit: a 5 m² solar roof over eight membrane cartridges, a vapour compressor, a finned condenser and a water tank" width="1600" height="1340">
     </div>
-    <div class="stain"></div>
   </div></div>
 </section>
 
@@ -65,7 +62,7 @@
     </div>
     <div class="note green" style="margin-top:22px;max-width:760px">
       <span class="stat-num" style="font-size:2.6rem;color:var(--red)">50 L</span>
-      <b class="hand" style="font-size:1.4rem"> why 50 litres?</b> The UN puts the basic-needs minimum at 50–100 L per person per day: drinking, cooking, washing, sanitation. Every number in this notebook is sized for that floor: <b>50 L/day for one person</b>.
+      <b class="hand" style="font-size:1.4rem"> why 50 litres?</b> The UN puts the basic-needs minimum at 50–100 L per person per day: drinking, cooking, washing, sanitation. Every number here is sized for that floor: <b>50 L/day for one person</b>.
     </div>
   </div></div>
 </section>
@@ -88,14 +85,16 @@
 </section>
 
 <!-- 3 MODULE -->
-<section class="page" data-tab="The module">
+<section class="page" data-tab="Prototype 1">
   <div class="sheet"><div class="content">
-    <h2 class="ul">The unit, sized by my model</h2>
+    <h2 class="ul">Prototype 1: the current design</h2>
+    <p class="small muted" style="margin:-4px 0 4px">every part sized by my exergy model for 50 L/day; pick a climate to resize it</p>
     <div class="design-pick" role="group" aria-label="Design climate"><span class="hand" style="font-size:1.3rem">designed for:</span></div>
     <div class="viewer-wrap">
       <ol class="parts" id="parts" aria-label="Components"></ol>
       <div class="viewer" id="module-viewer">
         <p class="vhint" id="m-hint">drag to turn · scroll to zoom · click a part</p>
+        <div class="modebox" role="group" aria-label="Drag mode"><button class="pill on" id="m-rot" aria-pressed="true" title="Drag to rotate"><span aria-hidden="true">⟲</span> rotate</button><button class="pill" id="m-pan" aria-pressed="false" title="Drag to move"><span aria-hidden="true">✥</span> move</button></div>
         <div class="row" style="position:absolute;left:12px;bottom:10px;z-index:4">
           <button class="pill" id="m-explode" aria-pressed="false">explode</button>
           <button class="pill" id="m-flow" aria-pressed="true">flow</button>
@@ -113,7 +112,7 @@
 <section class="page" data-tab="Climates">
   <div class="sheet"><div class="content">
     <h2 class="ul">Same yield, seven climates</h2>
-    <p style="max-width:860px">Each column is my optimiser's best design for 50 L/day at that climate's annual mean (Riyadh and Phoenix are hot, dry design points I added). Total = compressor + membrane-air fan + condenser fan. Dew = a cooling-coil harvester; × means it cannot run (the coil would frost).</p>
+    <p style="max-width:860px">Each column is the current design (prototype 1), re-optimised for 50 L/day at that climate's annual mean (Riyadh and Phoenix are hot, dry design points I added). Total = compressor + membrane-air fan + condenser fan. Dew = a cooling-coil harvester; × means it cannot run (the coil would frost).</p>
     <div class="charts"><svg id="ch-cities" viewBox="0 0 1100 360" role="img" aria-label="Specific energy per climate for least work, membrane harvester and dew harvester"></svg></div>
     <div class="grid2" style="margin-top:8px">
       <div class="charts"><svg id="ch-pv" viewBox="0 0 540 270" role="img" aria-label="Daily energy and solar area needed per climate"></svg></div>
@@ -143,7 +142,7 @@
 <section class="page" data-tab="Globe: best">
   <div class="sheet"><div class="content">
     <h2 class="ul">Which option needs the least extra power?</h2>
-    <p style="max-width:900px;margin-bottom:4px">Every land cell compares my membrane harvester (CCLAWH), a dew harvester, a solar-thermal desiccant harvester and seawater desalination piped inland (energy for salinity, distance and lift). Pink marks where even an ideal harvester with no solar would beat desalination.</p>
+    <p style="max-width:900px;margin-bottom:4px">Every land cell compares the current design (CCLAWH, prototype 1), a dew harvester, a solar-thermal desiccant harvester and seawater desalination piped inland (energy for salinity, distance and lift). Pink marks where even an ideal harvester with no solar would beat desalination.</p>
     <div class="globe-ctrl" id="gb-ctrl" role="group" aria-label="Scenario"></div>
     <div class="globe-wrap">
       <div class="viewer" id="globe-b"><p class="vhint">drag to spin · click a region</p></div>
@@ -160,11 +159,20 @@
     <div class="charts"><svg id="ch-road" viewBox="0 0 1100 90" aria-hidden="true"></svg></div>
     <div class="timeline">
       <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 0–6</b><h3>Bench rig</h3>One membrane cartridge and a vapour compressor on a controlled humidity loop. Measure flux and compressor work against the model.</div>
-      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 6–12</b><h3>Solar prototype</h3>Panels, compressor and condenser in one frame; check the model's energy per litre in real weather.</div>
+      <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 6–12</b><h3>Prototype 1</h3>Build the current design: solar roof, cartridges, compressor and condenser in one frame; check the model's energy per litre in real weather.</div>
       <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 12–18</b><h3>Field pilot</h3>Units at an inland, water-stressed site, logged through every season, the worst month included.</div>
       <div class="note"><b class="hand" style="font-size:1.3rem;color:var(--red)">months 18–24</b><h3>First customers</h3>Manufacturing partner, cost-down of the compressor and cartridges, first paid deployments.</div>
     </div>
-    <p class="scrawl" style="margin-top:26px;max-width:820px">Biggest open problem: no one sells a cheap water-vapour compressor at this size yet. Whoever builds it owns the category.</p>
+    <div class="grid2" style="margin-top:24px;align-items:start">
+      <div class="note blue r"><b class="hand" style="font-size:1.45rem">prototype 1 (current design)</b><ul style="margin:4px 0 0;padding-left:18px;font-size:.93rem">
+        <li>50 L/day, sized by the model for each climate</li><li>about 2.4–3.3 m × 1.4–1.8 m × 2 m under a 5 m² solar roof</li><li>54–200 Wh per litre (2.7–10 kWh/day)</li></ul></div>
+      <div class="note pink"><b class="hand" style="font-size:1.45rem">product targets</b><ul style="margin:4px 0 0;padding-left:18px;font-size:.93rem">
+        <li><b>50 L/day per module</b>: the UN basic-needs minimum for one person</li>
+        <li><b>0.5 × 0.5 × 0.8 m, 1 m² panel</b>: fits a balcony, so renters can own one</li>
+        <li><b>≤ 18 Wh/L</b>: what 1 m² of panel delivers on a 5 kWh/m² day, spread over 50 L</li>
+        <li><b>≤ $1,200</b>: pays back in under a year against bottled and trucked water</li></ul></div>
+    </div>
+    <p class="scrawl" style="margin-top:22px;max-width:820px">Biggest open problem: no one sells a cheap water-vapour compressor at this size yet. Whoever builds it owns the category.</p>
   </div></div>
 </section>
 
@@ -193,14 +201,8 @@
 <!-- 9 NOTES -->
 <section class="page" data-tab="Sources">
   <div class="sheet"><div class="content">
-    <h2 class="ul">Notes &amp; sources</h2>
-    <div class="grid2">
-      <div>
-        <h3>How these numbers were made</h3>
-        <p><b>The unit</b> is sized by my CCLAWH exergy model (<code>cclawh_model.py</code>): perfectly selective Bui et al. (2022) hollow-fibre membrane, L/D = 2, packing 0.8, 8 parallel cartridges, single-stage compressor (η = 0.7), finned air-cooled condenser capped at 2 m² face, 2 K approach. Differential evolution picks recovery and cartridge diameter for each climate.</p>
-        <p><b>The globes</b> come from <code>world_map.py</code>: WorldClim 2.1 monthly climate, an hourly temperature cycle, the model's (T, RH) energy table at 50 L/day, 5 m² PV with a 90% battery for night loads, and NOAA WOA23 salinity for desalination. The 0.5° values shown here were read back from the published map figures, so treat them as ±2% of each map's colour scale.</p>
-        <p class="small muted">Desiccant is a literature envelope (0.12–0.75 L/kWh), not a mechanistic model. Every result is a model output, not a measurement, until the bench rig is built.</p>
-      </div>
+    <h2 class="ul">Sources</h2>
+    <div>
       <ol class="refs">
         <li>Mekonnen &amp; Hoekstra, Four billion people facing severe water scarcity, Sci. Adv. 2 (2016).</li>
         <li>WHO/UNICEF JMP, Progress on household drinking water 2000–2024 (2025).</li>
@@ -214,7 +216,7 @@
         <li>UN General Assembly Res. 64/292; Howard &amp; Bartram, WHO (2003).</li>
       </ol>
     </div>
-    <p class="small muted" style="margin-top:20px">© <span id="year"></span> AlchemAir · a concept notebook. Fonts: Caveat &amp; Kalam (OFL). Map data © WorldClim, NOAA; borders Natural Earth.</p>
+    <p class="small muted" style="margin-top:20px">© <span id="year"></span> Mission Fifty · AlchemAir. Concept stage: figures are model outputs or targets. Fonts: Caveat &amp; Kalam (OFL). Map data © WorldClim, NOAA; borders Natural Earth.</p>
   </div></div>
 </section>
 

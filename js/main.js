@@ -70,6 +70,16 @@ async function initModule() {
   const tog = (id, fn) => { const b = document.getElementById(id); b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); fn(on); }; };
   tog("m-explode", (on) => v.explode(on)); tog("m-flow", (on) => v.flow(on)); tog("m-labels", (on) => v.labels(on)); tog("m-rotate", (on) => v.spin(on));
   document.getElementById("m-reset").onclick = () => v.focus(null);
+  const rot = document.getElementById("m-rot"), pan = document.getElementById("m-pan"), hint = document.getElementById("m-hint");
+  const setMode = (m) => {
+    v.mode(m);
+    rot.classList.toggle("on", m === "rotate"); pan.classList.toggle("on", m === "pan");
+    rot.setAttribute("aria-pressed", m === "rotate"); pan.setAttribute("aria-pressed", m === "pan");
+    hint.textContent = m === "pan" ? "drag to move · scroll to zoom · click a part" : "drag to turn · scroll to zoom · click a part";
+  };
+  rot.onclick = () => setMode("rotate"); pan.onclick = () => setMode("pan");
+  setMode("rotate");
+  if (new URLSearchParams(location.search).has("debug")) window.__module = v;
   return { start: () => v.S.start(), stop: () => v.S.stop() };
 }
 
@@ -140,10 +150,15 @@ async function drawCharts() {
   document.getElementById("city-notes").innerHTML = [
     `Humid tropics are cheapest: ${n(by.Manaus.tot_kJ_kg)} kJ/kg in Manaus, a ${by.Manaus.kWh_per_day.toFixed(1)} kWh day.`,
     `Hot, dry air costs most per litre (${n(by.Riyadh.tot_kJ_kg)} kJ/kg in Riyadh) but the compressor is working nearest its limit there: 2nd-law efficiency ${by.Riyadh.eta_II.toFixed(0)}%.`,
-    `In Denver the dew harvester needs ${n(by.Denver.dew_kJ_kg)} kJ/kg, about ${(by.Denver.dew_kJ_kg / by.Denver.tot_kJ_kg).toFixed(0)}× this design; below freezing it can't run at all.`,
+    `In Denver the dew harvester needs ${n(by.Denver.dew_kJ_kg)} kJ/kg, about ${(by.Denver.dew_kJ_kg / by.Denver.tot_kJ_kg).toFixed(0)}× the current design; below freezing it can't run at all.`,
     `Cartridges grow as air gets drier or colder: ${by.Manaus.d_sh_m.toFixed(2)} m shells in Manaus, ${by.Yakutsk.d_sh_m.toFixed(2)} m in Yakutsk.`
   ].map((s) => `<li>${s}</li>`).join("");
   document.querySelectorAll("h2.ul").forEach((h) => charts.underline(h));
+  const art = document.getElementById("cover-art");
+  const drawCover = () => charts.coverNotes(art);
+  const img = art.querySelector("img");
+  img.complete ? drawCover() : img.addEventListener("load", drawCover);
+  let to; new ResizeObserver(() => { clearTimeout(to); to = setTimeout(drawCover, 120); }).observe(art);
 }
 
 book = createBook({ onShow });
@@ -165,6 +180,6 @@ form.addEventListener("submit", async (e) => {
     } catch { msg.textContent = `couldn't send, email ${CONTACT_EMAIL} instead`; msg.classList.add("err"); }
     return;
   }
-  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AlchemAir: " + d.role)}&body=${encodeURIComponent(`${d.message}\n\n— ${d.name}\n${d.email}`)}`;
+  location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Mission Fifty: " + d.role)}&body=${encodeURIComponent(`${d.message}\n\n— ${d.name}\n${d.email}`)}`;
   msg.textContent = "opening your email app…"; msg.classList.add("ok");
 });

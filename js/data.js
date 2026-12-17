@@ -4,7 +4,7 @@ export const SC_EXTRA = ["worst", "mean", "best", "driest", "humid", "hottest", 
 export const SC_WIN = ["coldest", "hottest", "humid", "driest", "best"];
 export const SC_LABEL = { worst: "worst month", mean: "annual mean", best: "best month", driest: "driest month", humid: "most humid month", hottest: "hottest month", coldest: "coldest month", zero: "share of year at zero" };
 export const TECH = ["", "Dew", "CCLAWH", "Desiccant", "Reversible AWH", "SWRO", "None can deliver"];
-export const TECH_LABEL = { Dew: "dew harvester", CCLAWH: "CCLAWH (this design)", Desiccant: "desiccant (solar thermal)", "Reversible AWH": "ideal harvester, no PV", SWRO: "desalination + pipe", "None can deliver": "none can deliver" };
+export const TECH_LABEL = { Dew: "dew harvester", CCLAWH: "CCLAWH (current design)", Desiccant: "desiccant (solar thermal)", "Reversible AWH": "ideal harvester, no PV", SWRO: "desalination + pipe", "None can deliver": "none can deliver" };
 export const TECH_RGB = { Dew: [60, 125, 191], CCLAWH: [224, 122, 46], Desiccant: [232, 180, 58], "Reversible AWH": [213, 138, 184], SWRO: [79, 154, 107], "None can deliver": [150, 148, 142] };
 
 function loadGray(url) {

@@ -78,7 +78,10 @@ p{margin:0 0 .8em}
 .cover .content{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:20px}
 .cover h1{margin-bottom:.15em}
 .cover .tag{font:500 2rem/1.15 var(--hand);color:var(--teal);margin-bottom:18px}
-.cover img{width:100%;height:auto;filter:contrast(1.02)}
+.cover-art{position:relative;padding:8% 21% 11% 2%}
+.cover-art img{width:100%;height:auto;display:block}
+.cover-art .cn{position:absolute;font:700 1.25rem/1.05 var(--hand);color:var(--red);white-space:nowrap}
+.cover-art svg.arrows,.cover-art svg.sun{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .stain{position:absolute;width:210px;height:210px;border-radius:50%;right:9%;top:6%;z-index:3;pointer-events:none;
   background:radial-gradient(circle,transparent 58%,rgba(150,100,50,.16) 61%,rgba(150,100,50,.05) 66%,transparent 70%)}
 @media (max-width:900px){.cover .content{grid-template-columns:1fr}}
@@ -161,3 +164,5 @@ svg text{font-family:var(--hand)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .flowline{animation:dash 1.1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-28}}
+.modebox{position:absolute;right:12px;bottom:10px;z-index:4;display:flex;gap:6px;background:rgba(247,243,234,.8);padding:4px;border-radius:12px}
+.modebox span{font-family:system-ui,sans-serif;font-size:1rem}
