@@ -7,7 +7,7 @@
 The first mission of <b>AlchemAir</b>.</p>
 
 <p align="center">
-  <a href="https://YOUR-USERNAME.github.io/MissionFifty/"><b>→ Open the interactive notebook</b></a>
+  <a href="https://vortex24nair.github.io/MissionFifty/"><b>→ Open the interactive notebook</b></a>
   &nbsp;·&nbsp; spin the 3D unit &nbsp;·&nbsp; take it apart &nbsp;·&nbsp; click anywhere on the globe
 </p>
 
@@ -109,7 +109,7 @@ The gap between those two columns *is* the mission. Closing it is mostly a compr
 ---
 
 <p align="center">
-  <a href="https://YOUR-USERNAME.github.io/MissionFifty/"><b>Explore the notebook →</b></a><br>
+  <a href="https://vortex24nair.github.io/MissionFifty/"><b>Explore the notebook →</b></a><br>
   <sub>Ishan Nair · founder, AlchemAir · reach me through the contact page</sub>
 </p>
 
